@@ -1,101 +1,89 @@
-import Image from "next/image";
+"use client";
+
+import ImageSequence from "@/components/ImageSequence";
+import Navbar from "@/components/Navbar";
+import Section from "@/components/Section";
+import SmoothScroll from "@/components/SmoothScroll";
 
 export default function Home() {
-  return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="https://nextjs.org/icons/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-semibold">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
+  // 200 frames migrated
+  const frameCount = 200;
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="https://nextjs.org/icons/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:min-w-44"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+  return (
+    <main className="relative bg-party-pink min-h-[500vh] selection:bg-accent-energy selection:text-party-pink">
+      <SmoothScroll />
+      <Navbar />
+
+      {/* Background Sequence */}
+      <div className="fixed inset-0 z-0">
+        <ImageSequence frameCount={frameCount} />
+      </div>
+
+      {/* Overlay Content */}
+      <div className="relative z-10 w-full">
+        {/* 0-15% Scroll: Hero */}
+        <Section className="h-screen" align="center">
+          <h1 className="text-6xl md:text-9xl font-display font-black mb-4 tracking-tight text-white drop-shadow-[0_0_20px_rgba(255,255,255,0.8)] uppercase italic transform -skew-x-6">
+            PUNCH<br />
+            <span className="text-accent-energy drop-shadow-[0_0_30px_rgba(255,255,0,0.8)]">ENERGY</span>
+          </h1>
+          <p className="text-2xl md:text-4xl text-white font-black drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)] max-w-2xl mx-auto leading-tight uppercase tracking-wider">
+            머리를 맑게 하는 강렬한 한 방!
+          </p>
+        </Section>
+
+        {/* Spacer for visual breathing room between scroll points */}
+        <div className="h-[50vh]" />
+
+        {/* 15-40% Scroll: Origin */}
+        <Section align="right" className="ml-auto">
+          <h2 className="text-6xl font-black mb-6 text-white drop-shadow-[0_0_15px_rgba(255,0,153,0.8)] uppercase italic">
+            TROPICAL<br /><span className="text-accent-energy">PARADISE</span>
+          </h2>
+          <p className="text-xl text-white font-bold drop-shadow-md max-w-md bg-party-pink/50 backdrop-blur-sm p-4 rounded-xl border border-white/20">
+            하와이? 오키나와? 아니, 여기!<br />
+            당신의 일상을 휴양지로 바꾸는 마법.
+          </p>
+        </Section>
+
+        <div className="h-[50vh]" />
+
+        {/* 40-65% Scroll: Extraction */}
+        <Section align="left">
+          <h2 className="text-6xl font-black mb-6 text-accent-cool drop-shadow-[0_0_20px_rgba(0,255,255,0.6)] uppercase italic">
+            COOLING<br />EXPLOSION
+          </h2>
+          <p className="text-xl text-white font-bold drop-shadow-md max-w-md bg-party-pink/50 backdrop-blur-sm p-4 rounded-xl border border-white/20">
+            갈증을 날려버리는 짜릿한 쿨링감.<br />
+            답답한 속이 뻥 뚫리는 시원함!
+          </p>
+        </Section>
+
+        <div className="h-[50vh]" />
+
+        {/* 65-85% Scroll: Purity */}
+        <Section align="center">
+          <h2 className="text-6xl font-black mb-6 text-white text-glow uppercase italic">
+            PURE<br /><span className="text-accent-energy">FOCUS</span>
+          </h2>
+          <p className="text-xl text-white font-bold drop-shadow-md max-w-md mx-auto bg-party-pink/50 backdrop-blur-sm p-4 rounded-xl border border-white/20">
+            잡념은 사라지고<br />
+            오직 즐거움만 남는 시간.
+          </p>
+        </Section>
+
+        {/* 85-100% Scroll: Reassembly/CTA */}
+        <Section align="center" className="h-screen">
+          <h2 className="text-8xl font-black mb-8 text-white drop-shadow-[0_0_40px_rgba(255,255,255,1)] uppercase italic transform -skew-x-6">
+            GET <span className="text-accent-energy">IT</span> NOW
+          </h2>
+          <button className="px-12 py-6 text-2xl font-black text-party-pink bg-accent-energy border-4 border-white rounded-full hover:bg-white hover:text-accent-energy hover:scale-110 transition-all shadow-[0_0_50px_rgba(255,255,0,0.8)] uppercase tracking-widest">
+            구매하러 가기
+          </button>
+        </Section>
+
+        <div className="h-[20vh]" />
+      </div>
+    </main>
   );
 }
